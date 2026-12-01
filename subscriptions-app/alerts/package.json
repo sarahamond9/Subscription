@@ -1,6 +1,0 @@
-{
-  "name": "payment-alerts",
-  "private": true,
-  "type": "module",
-  "dependencies": { "@supabase/supabase-js": "2.119.0" }
-}
