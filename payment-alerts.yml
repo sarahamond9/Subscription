@@ -1,0 +1,27 @@
+name: Payment alerts
+on:
+  schedule:
+    - cron: '0 8 * * *'   # every day, 08:00 UTC
+  workflow_dispatch:
+    inputs:
+      test:
+        description: 'Send a test message instead'
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --prefix alerts
+      - run: node alerts/notify.mjs
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          TEST: ${{ inputs.test && 'true' || '' }}
